@@ -9,6 +9,7 @@ import AddLeadModal from '../components/AddLeadModal';
 import LeadDetailsDrawer from '../components/LeadDetailsDrawer';
 import StatusUpdateModal from '../components/StatusUpdateModal';
 import GenerateQuotationModal from '../components/GenerateQuotationModal';
+import DesignRequirementModal from '../components/DesignRequirementModal';
 import './Leads.css';
 
 const mockLeads = [
@@ -83,6 +84,10 @@ export default function Leads() {
   const [pendingStatusChange, setPendingStatusChange] = useState(null);
   const [isQuotationModalOpen, setIsQuotationModalOpen] = useState(false);
   const [selectedQuotationLead, setSelectedQuotationLead] = useState(null);
+  
+  const [isDesignReqModalOpen, setIsDesignReqModalOpen] = useState(false);
+  const [designReqModalLead, setDesignReqModalLead] = useState(null);
+  const [designReqModalType, setDesignReqModalType] = useState('');
 
   const getStatusColor = (status) => {
     switch (status.toUpperCase()) {
@@ -374,8 +379,20 @@ export default function Leads() {
                 {/* Design Req Column */}
                 <td>
                   <div className="table-select-wrapper">
-                    <select className="table-select" defaultValue={lead.designReq?.length > 0 ? (lead.designReq.includes('2D') && lead.designReq.includes('3D') ? 'Both' : (lead.designReq.includes('2D') ? '2D Design' : '3D Design')) : 'Select'} onClick={(e) => e.stopPropagation()}>
-                      <option value="Select" disabled>Select</option>
+                    <select 
+                      className="table-select" 
+                      defaultValue={lead.designReq} 
+                      onClick={(e) => e.stopPropagation()}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        if (val && val !== 'Select...') {
+                          setDesignReqModalLead(lead);
+                          setDesignReqModalType(val);
+                          setIsDesignReqModalOpen(true);
+                        }
+                      }}
+                    >
+                      <option value="Select...">Select...</option>
                       <option value="2D Design">2D Design</option>
                       <option value="3D Design">3D Design</option>
                       <option value="Both">Both</option>
@@ -485,6 +502,13 @@ export default function Leads() {
         isOpen={isQuotationModalOpen} 
         onClose={() => setIsQuotationModalOpen(false)} 
         lead={selectedQuotationLead} 
+      />
+
+      <DesignRequirementModal 
+        isOpen={isDesignReqModalOpen}
+        onClose={() => setIsDesignReqModalOpen(false)}
+        lead={designReqModalLead}
+        designType={designReqModalType}
       />
     </div>
   );

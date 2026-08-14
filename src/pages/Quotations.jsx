@@ -194,7 +194,6 @@ export default function Quotations() {
                 <th>LEAD ID</th>
                 <th>CUSTOMER NAME</th>
                 <th>APPROVALS</th>
-                <th>QUOTATION UPLOAD</th>
                 <th>ACTIONS</th>
               </tr>
             </thead>
@@ -215,13 +214,6 @@ export default function Quotations() {
                         <Clock size={12} style={{marginRight: '0.25rem', display: 'inline', verticalAlign: 'middle'}}/>
                         IN PROGRESS
                       </span>
-                    )}
-                  </td>
-                  <td>
-                    {quote.hasUpload && (
-                      <button className="btn btn-sm btn--purple-outline">
-                        <Upload size={14} /> Upload PDF
-                      </button>
                     )}
                   </td>
                   <td>
@@ -247,7 +239,6 @@ export default function Quotations() {
                 <th>Customer Name</th>
                 <th>Approval Status</th>
                 <th>Quotations Status</th>
-                <th>Upload Quotation</th>
                 <th>Action</th>
               </tr>
             </thead>
@@ -282,11 +273,6 @@ export default function Quotations() {
                         </div>
                       )}
                     </div>
-                  </td>
-                  <td>
-                    <button className="btn btn--outline btn-sm">
-                      <Upload size={14} /> Upload PDF
-                    </button>
                   </td>
                   <td>
                     <div className="action-buttons">

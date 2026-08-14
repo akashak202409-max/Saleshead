@@ -11,7 +11,10 @@ import {
   Plus,
   MapPin as MapPinOutline,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Eye,
+  Download,
+  Upload
 } from 'lucide-react';
 import DateRangePicker from '../components/DateRangePicker';
 import CreateVisitModal from '../components/CreateVisitModal';
@@ -277,69 +280,70 @@ export default function Appointments() {
         </>
       ) : (
         <>
-          <div className="appointments-filters">
-            <div className="tab-toggle">
-              <button 
-                className={`tab-btn ${activeTab === 'appointment' ? 'active' : ''}`}
-                onClick={() => setActiveTab('appointment')}
-              >
-                Appointment
-              </button>
-              <button 
-                className={`tab-btn ${activeTab === 'visits' ? 'active' : ''}`}
-                onClick={() => setActiveTab('visits')}
-              >
-                Visits
-              </button>
-            </div>
-
-            <div className="filter-controls">
-              <DateRangePicker />
-              <div className="custom-select-wrapper">
-                <select className="btn btn--secondary filter-dropdown filter-select">
-                  <option value="all">All Coordinators</option>
-                  <option value="rahul">Rahul Kumar</option>
-                  <option value="sneha">Sneha Gupta</option>
-                </select>
-                <ChevronDown size={14} className="text-muted select-icon" />
-              </div>
+          <div className="appointments-filters" style={{ justifyContent: 'flex-start', gap: '1rem', borderBottom: 'none' }}>
+            <DateRangePicker />
+            <div className="custom-select-wrapper">
+              <select className="btn btn--secondary filter-dropdown filter-select">
+                <option value="all">All Coordinators</option>
+                <option value="rahul">Rahul Kumar</option>
+                <option value="sneha">Sneha Gupta</option>
+              </select>
+              <ChevronDown size={14} className="text-muted select-icon" />
             </div>
           </div>
 
-          <div className="appointments-list">
-            {mockCoordinatorAppointments.map(apt => (
-              <div key={apt.id} className="appointment-card">
-                <div className="apt-datetime">
-                  <span className="apt-date">{apt.date}</span>
-                  <span className="apt-time text-muted">{apt.time}</span>
-                </div>
-                <div className="apt-details">
-                  <div className="apt-title-row">
-                    <h3 className="apt-title">{apt.title}</h3>
-                    <span className={`apt-badge badge-${apt.statusColor}`}>
-                      {apt.status}
-                    </span>
-                  </div>
-                  <div className="apt-meta">
-                    <div className="meta-item text-muted">
-                      <User size={14} />
-                      {apt.person}
-                    </div>
-                    <div className="meta-item text-muted">
-                      <Phone size={14} />
-                      {apt.phone}
-                    </div>
-                    <div className="meta-item text-muted">
-                      <MapPin size={14} />
-                      {apt.location}
-                    </div>
-                  </div>
-                </div>
-                <div className="apt-actions">
-                  <button className="btn btn--outline" onClick={() => setIsRescheduleModalOpen(true)}>Reschedule</button>
-                </div>
-              </div>
-            ))}
+          <div className="appointments-table-container">
+            <table className="appointments-table">
+              <thead>
+                <tr>
+                  <th>Appt ID</th>
+                  <th>Client Name</th>
+                  <th>Visit Status</th>
+                  <th>Appointment Status</th>
+                  <th>Upload Report</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {mockCoordinatorAppointments.map(apt => (
+                  <tr key={apt.id}>
+                    <td className="fw-600">{apt.id}</td>
+                    <td>
+                      <div className="customer-info">
+                        <span className="customer-name">{apt.person}</span>
+                        <span className="customer-subtitle text-muted">{apt.phone}</span>
+                      </div>
+                    </td>
+                    <td>
+                      <span className={`badge-status badge-pending`} style={{ backgroundColor: '#fef3c7', color: '#d97706', padding: '0.25rem 0.75rem', borderRadius: '9999px', fontSize: '0.75rem', fontWeight: 600 }}>
+                        {apt.status === 'WAITING' ? 'Pending' : apt.status === 'ASSIGNED' ? 'Scheduled' : 'Completed'}
+                      </span>
+                    </td>
+                    <td>
+                      <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', padding: '0.25rem 0.5rem', borderRadius: '9999px', cursor: 'pointer', backgroundColor: '#e0e7ff', color: '#4f46e5', fontSize: '0.75rem', fontWeight: 600 }}>
+                        <span>{apt.status === 'WAITING' ? 'In Preparation' : 'Confirmed'}</span>
+                        <ChevronDown size={14} style={{ marginLeft: '0.25rem' }} />
+                      </div>
+                    </td>
+                    <td>
+                      <button className="btn btn--outline" style={{ display: 'inline-flex', alignItems: 'center', padding: '0.375rem 0.75rem', fontSize: '0.75rem', borderRadius: '4px', background: 'transparent', border: '1px solid #cbd5e1', color: '#64748b' }}>
+                        <Upload size={14} style={{ marginRight: '0.25rem' }} /> Upload PDF
+                      </button>
+                    </td>
+                    <td>
+                      <div className="action-buttons" style={{ display: 'flex', gap: '0.75rem' }}>
+                        <button className="action-btn" title="View" style={{ background: 'transparent', border: 'none', color: '#64748b', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          <Eye size={16} />
+                        </button>
+                        <button className="action-btn" title="Download" style={{ background: 'transparent', border: 'none', color: '#64748b', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          <Download size={16} />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </>
       )}

@@ -5,6 +5,7 @@ import {
   Filter, Download, Search, AlertTriangle, Paperclip, 
   ArrowRight, X 
 } from 'lucide-react';
+import RejectRemarkModal from '../components/RejectRemarkModal';
 import './Approvals.css';
 
 export default function Approvals() {
@@ -14,6 +15,8 @@ export default function Approvals() {
   const [viewMode, setViewMode] = useState('manager');
   const [selectedIds, setSelectedIds] = useState([]);
   const [approvalsData, setApprovalsData] = useState(mockApprovals);
+  
+  const [isRejectModalOpen, setIsRejectModalOpen] = useState(false);
   
   const filteredApprovals = approvalsData.filter(req => {
     if (activeTab === 'All') return true;
@@ -260,13 +263,25 @@ export default function Approvals() {
             </div>
             
             <div className="drawer-footer">
-              <button className="btn ghost-danger" onClick={() => handleAction('rejected')}>Reject</button>
+              <button className="btn ghost-danger" onClick={() => setIsRejectModalOpen(true)}>Reject</button>
               <button className="btn btn--secondary" onClick={() => handleAction('changes_requested')}>Request changes</button>
               <button className="btn btn--primary" onClick={() => handleAction('approved')}>Approve</button>
             </div>
           </div>
         </div>
       )}
+
+      <RejectRemarkModal 
+        isOpen={isRejectModalOpen}
+        onClose={() => setIsRejectModalOpen(false)}
+        requestId={selectedRequest?.id}
+        onConfirm={(remark) => {
+          // Here you could save the remark to the request object if needed
+          console.log(`Rejected with remark: ${remark}`);
+          handleAction('rejected');
+          setIsRejectModalOpen(false);
+        }}
+      />
     </div>
   );
 }
